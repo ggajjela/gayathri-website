@@ -1,0 +1,52 @@
+---
+title: "Getting Started with Data Science: A Student's Perspective"
+date: "2026-03-10"
+description: "My journey into data science, the tools I use, and tips for fellow students starting out."
+tags: ["data-science", "python", "beginner"]
+published: true
+---
+
+## Why Data Science?
+
+When I first started my undergraduate studies, I wasn't sure whether to focus on pure computer science or data science. What drew me to data science was the ability to **find stories hidden in data** and use those insights to make real-world impact.
+
+## My Toolkit
+
+Over the past few years, I've built up a toolkit that serves me well for most data science tasks:
+
+- **Python** — The lingua franca of data science
+- **pandas & NumPy** — Data manipulation and numerical computing
+- **scikit-learn** — Machine learning essentials
+- **Matplotlib & Seaborn** — Visualization
+- **Jupyter Notebooks** — Interactive exploration
+
+## A Simple Example
+
+Here's a quick example of loading and exploring a dataset:
+
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Load the dataset
+df = pd.read_csv("data.csv")
+
+# Quick overview
+print(df.describe())
+
+# Visualize a distribution
+df["feature"].hist(bins=30, figsize=(10, 6))
+plt.title("Feature Distribution")
+plt.show()
+```
+
+## Tips for Getting Started
+
+1. **Start with the fundamentals** — Learn statistics and linear algebra before diving into ML algorithms.
+2. **Work on real projects** — Kaggle competitions and personal datasets are great for practice.
+3. **Read papers, but implement them** — Understanding theory is important, but implementing it solidifies your knowledge.
+4. **Join communities** — Reddit's r/datascience, local meetups, and university clubs are invaluable.
+
+## What's Next?
+
+In my next post, I'll walk through building a complete machine learning pipeline from data collection to model deployment. Stay tuned!

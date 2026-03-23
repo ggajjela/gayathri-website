@@ -1,0 +1,91 @@
+---
+title: "Building a Machine Learning Pipeline from Scratch"
+date: "2026-03-20"
+description: "A step-by-step guide to building a production-ready ML pipeline with Python, scikit-learn, and best practices."
+tags: ["machine-learning", "python", "scikit-learn"]
+published: true
+---
+
+## Introduction
+
+Building a machine learning model is one thing — building a **reproducible, maintainable pipeline** is another. In this post, I'll walk through how I structure my ML projects.
+
+## Project Structure
+
+```
+ml-pipeline/
+├── data/
+│   ├── raw/
+│   └── processed/
+├── notebooks/
+├── src/
+│   ├── data_loader.py
+│   ├── features.py
+│   ├── model.py
+│   └── evaluate.py
+├── tests/
+├── requirements.txt
+└── README.md
+```
+
+## Step 1: Data Loading and Validation
+
+Always start by defining a clear contract for your data:
+
+```python
+import pandas as pd
+from typing import Tuple
+
+def load_data(path: str) -> pd.DataFrame:
+    df = pd.read_csv(path)
+    assert "target" in df.columns, "Missing target column"
+    return df
+
+def split_data(df: pd.DataFrame) -> Tuple[pd.DataFrame, pd.DataFrame]:
+    from sklearn.model_selection import train_test_split
+    return train_test_split(df, test_size=0.2, random_state=42)
+```
+
+## Step 2: Feature Engineering
+
+Feature engineering is where domain knowledge meets creativity:
+
+```python
+from sklearn.pipeline import Pipeline
+from sklearn.preprocessing import StandardScaler
+from sklearn.impute import SimpleImputer
+
+def build_preprocessor():
+    return Pipeline([
+        ("imputer", SimpleImputer(strategy="median")),
+        ("scaler", StandardScaler()),
+    ])
+```
+
+## Step 3: Model Training and Evaluation
+
+```python
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.metrics import classification_report
+
+def train_and_evaluate(X_train, y_train, X_test, y_test):
+    model = RandomForestClassifier(n_estimators=100, random_state=42)
+    model.fit(X_train, y_train)
+
+    y_pred = model.predict(X_test)
+    print(classification_report(y_test, y_pred))
+    return model
+```
+
+## Key Takeaways
+
+| Practice | Why It Matters |
+|----------|---------------|
+| Version your data | Reproducibility |
+| Use pipelines | Prevent data leakage |
+| Write tests | Catch bugs early |
+| Track experiments | Compare model versions |
+
+## Conclusion
+
+A well-structured ML pipeline saves hours of debugging and makes your work reproducible. Start simple, iterate, and always test your assumptions.

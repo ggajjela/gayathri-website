@@ -1,0 +1,212 @@
+GAYATHRI'S PERSONAL PORTFOLIO WEBSITE
+======================================
+
+WHAT THIS IS
+------------
+A personal portfolio website built to showcase projects, blog posts, skills,
+and experience. Designed for an undergraduate student with a dual major in
+Data Science and Computer Science. The site is fully static and deploys to
+GitHub Pages for free.
+
+
+TECH STACK
+----------
+- Next.js 16 (App Router) - React framework with static site export
+- TypeScript - Type-safe JavaScript
+- Tailwind CSS v4 - Utility-first CSS styling
+- MDX - Markdown with JSX for blog posts
+- next-themes - Dark/light mode toggle
+- next-mdx-remote - Renders MDX blog content at build time
+- gray-matter - Parses YAML frontmatter in blog post files
+- remark-gfm - GitHub Flavored Markdown (tables, strikethrough, etc.)
+- lucide-react - Icon library
+- clsx + tailwind-merge - Conditional CSS class merging
+- Formspree - Contact form backend (no server needed)
+- GitHub Actions - Automated build and deployment to GitHub Pages
+
+
+PAGES
+-----
+1. Home (/) - Hero section with name, tagline, call-to-action buttons,
+   social links, and preview cards linking to other sections.
+
+2. About (/about) - Introduction, education details, experience timeline,
+   and a resume download button.
+
+3. Projects (/projects) - Grid of project cards with images, descriptions,
+   tech stack tags, and links to GitHub repos or live demos.
+
+4. Blog (/blog) - List of blog posts with titles, dates, reading time,
+   and descriptions. Each post is written in MDX and rendered at build time.
+
+5. Skills (/skills) - Technical skills organized into six categories:
+   Programming Languages, Data Science & ML, Web Development,
+   Databases & Cloud, Tools & Platforms, and Concepts.
+
+6. Contact (/contact) - Social links and a contact form powered by Formspree.
+
+
+PROJECT STRUCTURE
+-----------------
+src/
+  app/                  - Next.js pages (one folder per route)
+    layout.tsx          - Root layout with navbar, footer, theme provider
+    page.tsx            - Home page
+    about/page.tsx
+    projects/page.tsx
+    blog/page.tsx
+    blog/[slug]/page.tsx - Individual blog post pages (dynamic route)
+    skills/page.tsx
+    contact/page.tsx
+    globals.css         - Tailwind imports and CSS variables for theming
+
+  components/
+    layout/             - Navbar, Footer, ThemeToggle, ThemeProvider
+    ui/                 - ProjectCard, BlogPostCard, SkillBadge, SkillCategory,
+                          SectionHeading
+    mdx/                - Custom MDX component overrides for blog rendering
+
+  content/
+    blog/               - MDX blog post files (add new posts here)
+
+  data/                 - Content data files (easy to edit without touching components)
+    projects.ts         - Array of project objects
+    skills.ts           - Skills grouped by category
+    navigation.ts       - Navigation links
+    social.ts           - Social media links
+
+  lib/
+    blog.ts             - Functions to read and parse MDX blog posts
+    utils.ts            - Utility functions (class merging, reading time calc)
+
+  types/
+    index.ts            - TypeScript interfaces
+
+public/                 - Static assets (images, resume PDF, favicon)
+.github/workflows/
+  deploy.yml            - GitHub Actions workflow for deploying to GitHub Pages
+next.config.ts          - Next.js config (static export, base path for GitHub Pages)
+
+
+SETUP INSTRUCTIONS
+------------------
+
+Prerequisites:
+- Node.js 20 or later
+- npm
+- A GitHub account
+
+1. Clone the repository:
+   git clone https://github.com/ggajjela/gayathri-website.git
+   cd gayathri-website
+
+2. Install dependencies:
+   npm install
+
+3. Run the development server:
+   npm run dev
+
+   Open http://localhost:3000 in your browser.
+
+4. Build the static site:
+   npm run build
+
+   This creates an "out" folder with all the static HTML files.
+
+5. Preview the production build locally:
+   npx serve out
+
+
+HOW TO CUSTOMIZE
+----------------
+
+Update your personal info:
+- src/data/social.ts        - Your GitHub, LinkedIn, and email links
+- src/data/projects.ts      - Your actual projects
+- src/data/skills.ts        - Your skills and categories
+- src/app/about/page.tsx    - Your university, coursework, and experience
+- src/app/contact/page.tsx  - Replace YOUR_FORM_ID with a Formspree form ID
+                              (sign up free at https://formspree.io)
+
+Add images:
+- public/images/projects/   - Project screenshots (update paths in projects.ts)
+- public/resume.pdf         - Your resume file
+- public/favicon.ico        - Your favicon
+
+Add a new blog post:
+- Create a new .mdx file in src/content/blog/
+- Use this frontmatter format at the top of the file:
+
+  ---
+  title: "Your Post Title"
+  date: "2026-04-01"
+  description: "A short description of the post."
+  tags: ["tag1", "tag2"]
+  published: true
+  ---
+
+  Your markdown content goes here...
+
+- Run npm run build to generate the new page.
+
+
+DEPLOYING TO GITHUB PAGES
+--------------------------
+
+1. Push the code to the main branch on GitHub.
+
+2. Go to your repository on GitHub.
+   Settings > Pages > Build and deployment > Source
+   Select "GitHub Actions".
+
+3. The included workflow (.github/workflows/deploy.yml) will automatically
+   build and deploy the site every time you push to the main branch.
+
+4. Your site will be live at:
+   https://ggajjela.github.io/gayathri-website/
+
+Note: The next.config.ts file sets basePath to "/gayathri-website" in
+production so that all links and assets work correctly on GitHub Pages.
+In development mode, the base path is empty so pages load at localhost:3000.
+
+
+DARK MODE
+---------
+The site supports dark and light themes. The toggle button is in the top-right
+corner of the navbar. It respects the user's system preference by default and
+remembers their choice.
+
+
+WHAT WAS DONE
+-------------
+1. Installed Node.js 20 via nvm.
+2. Scaffolded a Next.js 16 app with TypeScript, Tailwind CSS, ESLint, and
+   the App Router using create-next-app.
+3. Installed additional dependencies: next-mdx-remote, gray-matter, next-themes,
+   lucide-react, clsx, tailwind-merge, remark-gfm, rehype-pretty-code, shiki,
+   and @tailwindcss/typography.
+4. Configured Next.js for static export with a conditional base path for
+   GitHub Pages compatibility.
+5. Set up Tailwind CSS v4 with custom CSS variables for light and dark themes,
+   class-based dark mode, and the typography plugin.
+6. Created TypeScript interfaces for projects, blog posts, skills, navigation,
+   and social links.
+7. Built layout components: responsive Navbar with mobile hamburger menu,
+   Footer with social links, ThemeToggle with sun/moon icons, and a
+   ThemeProvider wrapper.
+8. Built the Home page with a hero section, call-to-action buttons, social
+   icons, and section preview cards.
+9. Built the About page with education, experience timeline, and resume
+   download button.
+10. Built the Projects page with a responsive card grid, tech stack tags,
+    and GitHub/demo links.
+11. Built the Skills page with six skill categories and badge components.
+12. Built the Contact page with social links and a Formspree-powered form.
+13. Built the blog system: a utility library that reads MDX files from the
+    filesystem, parses frontmatter with gray-matter, and calculates reading
+    time. Created a blog listing page and individual post pages with
+    generateStaticParams for static export.
+14. Wrote two sample blog posts in MDX.
+15. Created a GitHub Actions workflow for automatic deployment to GitHub Pages.
+16. Verified the build succeeds and all 11 pages are generated as static HTML.
+17. Cleaned up unused scaffold files.
